@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eiloudie's Little Bakery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#f6efe7;color:#4b2e2b;overflow-x:hidden;position:relative;}
+
+/* LOADING */
+#loading{
+position:fixed;
+width:100%;
+height:100vh;
+background:#fff8f1;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+font-family:'Playfair Display',serif;
+font-size:22px;
+letter-spacing:2px;
+}
+.loader{
+width:40px;height:40px;
+border:4px solid #e6c7b2;
+border-top:4px solid #c58b6d;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin-left:15px;
+}
+@keyframes spin{100%{transform:rotate(360deg);}}
+
+/* SPARKLES */
+.sparkle{
+position:fixed;
+font-size:16px;
+opacity:0.5;
+animation:float 6s infinite ease-in-out alternate;
+}
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-15px);}
+}
+
+/* HERO */
+.hero{
+min-height:65vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:80px 20px;
+background:linear-gradient(to bottom,#fff8f1,#f6efe7);
+}
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:34px;
+margin-bottom:20px;
+animation:fadeIn 1.5s ease;
+}
+.hero p{
+max-width:450px;
+line-height:1.6;
+margin-bottom:30px;
+opacity:0.9;
+animation:fadeIn 2s ease;
+}
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.cookie-btn{
+background:#c58b6d;
+color:white;
+border:none;
+padding:12px 28px;
+border-radius:50px;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+.cookie-btn:hover{transform:scale(1.07);}
+
+/* SLIDER */
+.slider-container{position:relative;width:100%;overflow:hidden;margin:70px 0;}
+.slider-track{display:flex;transition:transform 0.6s ease;}
+.slide{min-width:100%;display:flex;justify-content:center;align-items:center;padding:40px;}
+.card{
+background:#fff8f1;
+padding:35px;
+border-radius:25px;
+max-width:360px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+.slider-buttons{
+position:absolute;top:50%;width:100%;
+display:flex;justify-content:space-between;
+transform:translateY(-50%);padding:0 20px;
+}
+.slider-buttons button{
+background:#c58b6d;border:none;color:white;
+font-size:18px;padding:8px 14px;
+border-radius:50%;cursor:pointer;
+}
+
+/* MENU */
+.menu-section{padding:60px 20px;text-align:center;}
+.menu-item{
+display:inline-block;
+background:#fff8f1;
+padding:16px 22px;
+margin:10px;
+border-radius:18px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+.menu-item:hover{transform:scale(1.07);background:#f3e4d9;}
+.menu-item span{
+display:block;margin-top:6px;
+font-size:22px;opacity:0;
+transition:0.3s;
+}
+
+/* MESSAGE */
+#messageSection input,
+#messageSection textarea{
+width:320px;padding:10px;
+border-radius:15px;border:none;
+margin:8px 0;background:#fff8f1;
+}
+.message-box{
+background:#fff8f1;
+padding:15px;border-radius:18px;
+margin:15px auto;width:320px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+position:relative;
+animation:fadeIn 0.5s ease;
+}
+.reply-box{
+background:#f3e4d9;
+margin-top:8px;padding:8px;
+border-radius:10px;font-size:14px;
+}
+.delete-btn{
+position:absolute;top:8px;right:10px;
+cursor:pointer;color:#c58b6d;
+}
+
+footer{
+background:#e6c7b2;
+padding:25px;text-align:center;
+margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<div id="loading">
+loading bakery... ✨
+<div class="loader"></div>
+</div>
+
+<!-- Sparkles -->
+<div class="sparkle" style="top:15%;left:10%;">⭐</div>
+<div class="sparkle" style="top:60%;left:80%;">🤎</div>
+<div class="sparkle" style="top:40%;left:50%;">✨</div>
+<div class="sparkle" style="top:75%;left:25%;">💫</div>
+<div class="sparkle" style="top:30%;left:70%;">⭐</div>
+
+<section class="hero">
+<h1>welcome to eiloudie's little bakery</h1>
+<p>a cozy corner for sweet crumbs, soft smiles, and tiny happy moments 🤎✨</p>
+<button class="cookie-btn" onclick="scrollToSection()">enter the bakery 🍰</button>
+</section>
+
+<section id="about">
+<div class="slider-container">
+<div class="slider-track" id="sliderTrack">
+<div class="slide"><div class="card"><h3>Introduction</h3><p>hello! i'm eiloudie 🤎 welcome to my sweet little world ✨</p></div></div>
+<div class="slide"><div class="card"><h3>Our Space</h3><p>a warm digital bakery where smiles stay forever 💌</p></div></div>
+<div class="slide"><div class="card"><h3>Secret Recipe</h3><p>1 cup sweetness, 2 spoons of chaos, mixed with sincerity ⭐</p></div></div>
+</div>
+<div class="slider-buttons">
+<button onclick="prevSlide()">‹</button>
+<button onclick="nextSlide()">›</button>
+</div>
+</div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section">
+<h2>Menu 🍪</h2>
+<div class="menu-item" onclick="showEmoji(this,'🍪')">Cookies</div>
+<div class="menu-item" onclick="showEmoji(this,'🧁')">Cupcake</div>
+<div class="menu-item" onclick="showEmoji(this,'🎂')">Birthday Cake</div>
+<div class="menu-item" onclick="showEmoji(this,'🍰')">Cheesecake</div>
+<div class="menu-item" onclick="showEmoji(this,'🥧')">Pie Cake</div>
+<div class="menu-item" onclick="showEmoji(this,'🍫')">Brownies</div>
+</section>
+
+<section class="menu-section" id="messageSection">
+<h2>Leave a Message 💌</h2>
+<input type="text" id="username" placeholder="your name (optional)">
+<br>
+<textarea id="userMessage" placeholder="write something sweet..."></textarea>
+<br>
+<button class="cookie-btn" onclick="sendMessage()">send 🤎</button>
+<div id="messagesContainer"></div>
+</section>
+
+<footer>made with love by eiloudie ✨ | IG: @muelody</footer>
+
+<script>
+if (window.location.hash === "#eiloudie-owner") {
+localStorage.setItem("eiloudie_owner","true");
+}
+const OWNER_MODE = localStorage.getItem("eiloudie_owner")==="true";
+
+window.onload=function(){
+setTimeout(()=>{document.getElementById("loading").style.display="none";},1500);
+}
+
+/* SLIDER AUTO */
+let index=0;
+const track=document.getElementById("sliderTrack");
+function nextSlide(){index=(index+1)%3;track.style.transform=`translateX(-${index*100}%)`;}
+function prevSlide(){index=(index-1+3)%3;track.style.transform=`translateX(-${index*100}%)`;}
+setInterval(nextSlide,5000);
+
+function scrollToSection(){
+document.getElementById("about").scrollIntoView({behavior:"smooth"});
+}
+
+function showEmoji(el,emoji){
+let span=el.querySelector('span');
+if(!span){span=document.createElement('span');el.appendChild(span);}
+span.textContent=emoji;
+span.style.opacity='1';
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getDatabase, ref, push, onValue, remove, update }
+from "https://www.gstatic.com/firebasejs/12.9.0/firebase-database.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBGf8psPfPHiuHFlxIUdREgsb06ADKBq48",
+authDomain: "bakery-8e284.firebaseapp.com",
+databaseURL: "https://bakery-8e284-default-rtdb.firebaseio.com",
+projectId: "bakery-8e284",
+storageBucket: "bakery-8e284.firebasestorage.app",
+messagingSenderId: "428929882359",
+appId: "1:428929882359:web:e457ef28264676cff29bf2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.sendMessage=function(){
+const name=document.getElementById("username").value||"anonymous";
+const message=document.getElementById("userMessage").value;
+if(message.trim()==="")return;
+push(ref(db,"messages"),{name,message,replies:[]});
+document.getElementById("userMessage").value="";
+}
+
+window.replyMessage=function(id){
+if(!OWNER_MODE) return;
+const reply=prompt("write reply:");
+if(!reply)return;
+
+const messageRef=ref(db,"messages/"+id);
+onValue(messageRef,(snap)=>{
+let data=snap.val();
+let replies=data.replies||[];
+replies.push(reply);
+update(messageRef,{replies});
+},{onlyOnce:true});
+}
+
+window.deleteMessage=function(id){
+if(!OWNER_MODE) return;
+remove(ref(db,"messages/"+id));
+}
+
+window.deleteReply=function(id,index){
+if(!OWNER_MODE) return;
+const messageRef=ref(db,"messages/"+id);
+onValue(messageRef,(snap)=>{
+let data=snap.val();
+let replies=data.replies||[];
+replies.splice(index,1);
+update(messageRef,{replies});
+},{onlyOnce:true});
+}
+
+onValue(ref(db,"messages"),(snapshot)=>{
+const container=document.getElementById("messagesContainer");
+container.innerHTML="";
+snapshot.forEach(child=>{
+const data=child.val();
+const id=child.key;
+
+let repliesHTML="";
+if(data.replies){
+data.replies.forEach((r,i)=>{
+repliesHTML+=`
+<div class="reply-box">
+<b>eiloudie:</b> ${r}
+${OWNER_MODE?`<span style="float:right;cursor:pointer;" onclick="deleteReply('${id}',${i})">🗑</span>`:""}
+</div>`;
+});
+}
+
+container.innerHTML+=`
+<div class="message-box">
+${OWNER_MODE?`<div class="delete-btn" onclick="deleteMessage('${id}')">🗑</div>`:""}
+<b>${data.name}</b><br>${data.message}<br><br>
+${OWNER_MODE?`<button onclick="replyMessage('${id}')">reply 🤎</button>`:""}
+${repliesHTML}
+</div>`;
+});
+});
+</script>
+
+</body>
+</html>
